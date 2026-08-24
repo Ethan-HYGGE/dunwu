@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>顿悟 · 今天吃什么</title>
+  <style>
+    :root{--bg:#f6f3ea;--paper:#fffdf7;--ink:#16261e;--muted:#708078;--green:#1e5a40;--green2:#33755a;--lime:#d7ed72;--line:#dfe4da;--warm:#ffefe0;--shadow:0 20px 60px rgba(25,55,40,.13);--safe:env(safe-area-inset-bottom,0px)}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:#dfe5dc;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;color:inherit}button:focus-visible{outline:3px solid #83aef5;outline-offset:3px}
+    .shell{width:min(100%,430px);min-height:100dvh;margin:auto;background:var(--bg);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .topbar{height:64px;padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:900;letter-spacing:-.05em}.weather{font-size:12px;color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55)}
+    main{padding:0 18px calc(96px + var(--safe));min-height:calc(100dvh - 64px)}.view{display:none;animation:fade .22s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .hello{padding:18px 2px 6px}.date{font-size:12px;font-weight:800;color:var(--green);letter-spacing:.08em}.hello h1{font-size:32px;line-height:1.1;letter-spacing:-.055em;margin:7px 0 6px}.hello p{margin:0;color:var(--muted);font-size:14px}
+    .shake-card{margin:22px 0 14px;padding:24px;border:1px solid #d8decf;border-radius:28px;background:linear-gradient(145deg,#fffef9,#edf4df);text-align:center;box-shadow:0 12px 36px rgba(39,78,56,.08);position:relative;overflow:hidden}.shake-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(215,237,114,.25);top:-90px;right:-60px}.orb{width:136px;height:136px;margin:7px auto 20px;border:0;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 13px rgba(30,90,64,.1),0 15px 25px rgba(30,90,64,.2);position:relative;transition:.16s transform}.orb:active{transform:scale(.96)}.orb .spark{font-size:39px;line-height:1}.orb small{display:block;font-weight:800;margin-top:5px}.orb.loading{animation:shake .52s infinite}.orb.loading .spark{animation:spin .8s linear infinite}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+    .shake-card h2{margin:0 0 4px;font-size:21px}.shake-card p{margin:0;color:var(--muted);font-size:13px}
+    .filter-summary{display:flex;gap:8px;margin:12px 0}.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 12px;font-size:13px;cursor:pointer}.chip.on{background:#e9f3d4;border-color:#b3cb74;color:var(--green);font-weight:800}.edit-filter{margin-left:auto;border:0;background:transparent;color:var(--green);font-weight:800;cursor:pointer}
+    .recent-strip{margin-top:24px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.section-head h3{margin:0;font-size:17px}.link{border:0;background:none;color:var(--green);font-weight:800;font-size:13px;cursor:pointer}.empty{padding:22px;border:1px dashed #c9d1c5;border-radius:18px;text-align:center;color:var(--muted);font-size:13px;background:rgba(255,255,255,.35)}
+    .mini-list{display:flex;gap:10px;overflow:auto;padding-bottom:3px}.mini{min-width:145px;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:10px;text-align:left;cursor:pointer}.food-art{height:82px;border-radius:12px;display:grid;place-items:center;font-size:42px;background:linear-gradient(140deg,#f9d9ad,#f7efce)}.mini b{display:block;margin-top:8px;font-size:13px}.mini span{font-size:11px;color:var(--muted)}
+    .page-head{display:flex;align-items:center;gap:12px;padding:10px 0 18px}.back{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--paper);cursor:pointer}.page-head h2{margin:0;font-size:21px}.page-head p{margin:1px 0 0;color:var(--muted);font-size:12px}
+    .result-card{border-radius:27px;background:var(--paper);border:1px solid var(--line);padding:12px;box-shadow:0 14px 40px rgba(30,70,47,.1)}.hero-art{height:255px;border-radius:20px;display:grid;place-items:center;font-size:104px;background:radial-gradient(circle at 30% 25%,#fff4d5,transparent 35%),linear-gradient(140deg,#f7c890,#f7eac3);position:relative}.fit-badge{position:absolute;left:12px;top:12px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.9);font-size:11px;font-weight:900;color:var(--green)}.result-info{padding:16px 8px 10px}.title-row{display:flex;justify-content:space-between;gap:12px}.title-row h1{font-size:27px;line-height:1.2;margin:0;letter-spacing:-.04em}.price{font-weight:900;color:var(--green);white-space:nowrap}.meta-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.meta-tag{font-size:11px;padding:5px 8px;border-radius:8px;background:#eef1e9;color:#58665e}.reason{margin:12px 0 2px;padding:13px 14px;border-radius:14px;background:var(--warm);font-size:13px;line-height:1.55}.reason b{color:#9b4e21}
+    .actions{display:grid;grid-template-columns:1fr 1.45fr;gap:10px;margin-top:16px}.btn{min-height:52px;border-radius:16px;border:1px solid #cfd7cd;background:var(--paper);font-weight:900;cursor:pointer}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn:active{transform:translateY(1px)}
+    .loading-page{padding-top:22vh;text-align:center}.loader{width:100px;height:100px;border-radius:50%;background:var(--green);color:white;display:grid;place-items:center;font-size:38px;margin:auto;animation:pulse .9s infinite alternate}@keyframes pulse{to{transform:scale(1.08);box-shadow:0 0 0 20px rgba(30,90,64,.08)}}.loading-page h2{margin:30px 0 4px}.loading-page p{margin:0;color:var(--muted);font-size:13px}
+    .filter-box{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}.filter-box h3{margin:0 0 5px}.filter-box p{font-size:12px;color:var(--muted);margin:0 0 15px}.options{display:flex;gap:8px;flex-wrap:wrap}.option{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;cursor:pointer}.option.selected{border-color:var(--green);background:#eaf2dc;color:var(--green);font-weight:900}.filter-actions{position:sticky;bottom:88px;background:linear-gradient(transparent,var(--bg) 22%);padding:30px 0 4px}.filter-actions .btn{width:100%}
+    .history-list{display:grid;gap:10px}.history-item{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:12px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:10px;text-align:left;cursor:pointer}.history-item .food-art{height:70px;font-size:35px}.history-item h3{font-size:15px;margin:0 0 5px}.history-item p{font-size:11px;color:var(--muted);margin:0}.chev{color:var(--green);font-weight:900}
+    .done{text-align:center;padding:10vh 14px 0}.check{width:96px;height:96px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:42px;margin:auto;animation:pop .4s cubic-bezier(.2,1.7,.5,1)}@keyframes pop{from{transform:scale(.3);opacity:0}}.done h1{font-size:31px;margin:25px 0 7px}.done p{color:var(--muted);margin:0 auto 24px;max-width:290px}.choice{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;display:flex;align-items:center;gap:13px;text-align:left;margin-bottom:20px}.choice .food-art{width:65px;height:60px;font-size:32px;flex:0 0 auto}.choice b{display:block}.choice span{font-size:12px;color:var(--muted)}
+    .bottom-nav{position:absolute;z-index:20;bottom:0;left:0;right:0;height:calc(76px + var(--safe));padding:9px 36px var(--safe);display:flex;justify-content:space-around;background:rgba(255,253,247,.94);border-top:1px solid var(--line);backdrop-filter:blur(16px)}.nav-btn{border:0;background:none;min-width:76px;color:#8a968f;font-size:11px;cursor:pointer}.nav-btn i{display:block;font-style:normal;font-size:23px;line-height:1.2}.nav-btn.active{color:var(--green);font-weight:900}
+    .toast{position:absolute;z-index:50;left:50%;bottom:96px;transform:translate(-50%,20px);background:#14271d;color:#fff;border-radius:999px;padding:10px 15px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(min-width:431px){body{padding:24px 0}.shell{min-height:calc(100dvh - 48px);height:calc(100dvh - 48px);border-radius:32px}.bottom-nav{position:absolute}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell" id="app">
+    <header class="topbar"><div class="brand">顿悟<span style="color:#aac63c">.</span></div><div class="weather">上海 · 28°C ☀</div></header>
+    <main>
+      <section class="view active" id="home" aria-label="首页">
+        <div class="hello"><span class="date">8月22日 · 星期六</span><h1>今天吃什么？</h1><p>别刷了，摇一下就知道。</p></div>
+        <div class="filter-summary"><button class="chip" id="budgetChip" data-open-filter>不限价位</button><button class="chip" id="tasteChip" data-open-filter>不限口味</button><button class="edit-filter" data-open-filter>调整 ›</button></div>
+        <div class="shake-card">
+          <button class="orb" id="shakeBtn" aria-label="摇一摇获得用餐推荐"><span><span class="spark">✦</span><small>摇一摇</small></span></button>
+          <h2>交给顿悟来决定</h2><p>点击按钮也可以，不需要真的摇手机</p>
+        </div>
+        <div class="recent-strip"><div class="section-head"><h3>刚刚看过</h3><button class="link" data-nav="history">查看全部</button></div><div id="recentPreview" class="empty">第一次推荐后，会自动保存在这里</div></div>
+      </section>
+
+      <section class="view" id="loading" aria-live="polite"><div class="loading-page"><div class="loader">✦</div><h2 id="loadingTitle">正在替你想...</h2><p id="loadingText">从今天适合的选项里挑一个</p></div></section>
+
+      <section class="view" id="result" aria-label="推荐结果">
+        <div class="page-head"><button class="back" data-nav="home" aria-label="返回首页">←</button><div><h2>为你推荐</h2><p>不喜欢也没关系，可以安全地换一个</p></div></div>
+        <article class="result-card"><div class="hero-art" id="heroArt"><span class="fit-badge" id="fitBadge">今日灵感</span><span id="foodEmoji">🍜</span></div><div class="result-info"><div class="title-row"><h1 id="foodName">番茄牛肉面</h1><span class="price" id="foodPrice">约 ¥28</span></div><div class="meta-row" id="foodMeta"></div><div class="reason"><b>为什么是它：</b><span id="foodReason">热乎、满足，适合不想再费脑的今天。</span></div></div></article>
+        <div class="actions"><button class="btn" id="rerollBtn">换一个</button><button class="btn primary" id="chooseBtn">就吃这个！</button></div>
+      </section>
+
+      <section class="view" id="filter" aria-label="筛选条件">
+        <div class="page-head"><button class="back" data-nav="home" aria-label="返回首页">←</button><div><h2>今天想怎么吃？</h2><p>只针对这一次推荐，不会建立固定画像</p></div></div>
+        <div class="filter-box"><h3>预算</h3><p>选一个舒服的价位</p><div class="options" data-group="budget"><button class="option selected" data-value="不限">不限</button><button class="option" data-value="20元内">20元内</button><button class="option" data-value="20–40元">20–40元</button><button class="option" data-value="40元以上">40元以上</button></div></div>
+        <div class="filter-box"><h3>口味</h3><p>跟着此刻的感觉选</p><div class="options" data-group="taste"><button class="option selected" data-value="不限">不限</button><button class="option" data-value="清淡">清淡</button><button class="option" data-value="香辣">香辣</button><button class="option" data-value="酸甜">酸甜</button><button class="option" data-value="暖胃">暖胃</button></div></div>
+        <div class="filter-actions"><button class="btn primary" id="applyFilter">应用条件并摇一摇</button></div>
+      </section>
+
+      <section class="view" id="history" aria-label="最近推荐">
+        <div class="page-head"><div><h2>最近</h2><p>本次摇一摇看过的都会在这里</p></div></div><div class="history-list" id="historyList"><div class="empty">还没有推荐记录<br>回首页摇一下试试</div></div>
+      </section>
+
+      <section class="view" id="done" aria-label="任务完成">
+        <div class="done"><div class="check">✓</div><h1>决定啦，就吃这个！</h1><p>不用再纠结了。原型已完成本次用餐决策任务。</p><div class="choice" id="chosenCard"></div><button class="btn primary" style="width:100%" data-nav="home">再决定一顿</button><button class="link" style="margin-top:17px" data-nav="history">查看本次推荐记录</button></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" id="bottomNav" aria-label="主导航"><button class="nav-btn active" data-nav="home"><i>✦</i>决定</button><button class="nav-btn" data-nav="history"><i>◷</i>最近</button></nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>
+    const foods=[
+      {name:'番茄牛肉面',emoji:'🍜',price:28,tastes:['暖胃','清淡'],meta:['热汤面','约 20 分钟','一人食'],reason:'热乎又踏实，适合不想再费脑的今天。',bg:'linear-gradient(140deg,#f6c28b,#faecc3)'},
+      {name:'藤椒鸡拌饭',emoji:'🍗',price:32,tastes:['香辣'],meta:['微麻微辣','高满足感','一人食'],reason:'符合你此刻想吃辣的偏好，香而不腻，预算也刚好。',bg:'linear-gradient(140deg,#e9b06a,#f4d77c)'},
+      {name:'酸汤肥牛米线',emoji:'🍲',price:36,tastes:['香辣','酸甜','暖胃'],meta:['酸辣开胃','热食','约 25 分钟'],reason:'酸辣很提神，忙了一天来一碗，胃和情绪都能被照顾。',bg:'linear-gradient(140deg,#f4b36d,#f8e29d)'},
+      {name:'鸡蛋虾仁轻食碗',emoji:'🥗',price:26,tastes:['清淡'],meta:['清爽少油','蛋白质','轻负担'],reason:'清爽但不敷衍，适合想吃得轻一点的当下。',bg:'linear-gradient(140deg,#b8d997,#f0e9a8)'},
+      {name:'照烧鸡排饭',emoji:'🍱',price:38,tastes:['酸甜'],meta:['咸甜口','饱腹','经典不踩雷'],reason:'稳妥、饱腹又有一点甜，是今天不容易后悔的选择。',bg:'linear-gradient(140deg,#dca476,#f5d9a7)'},
+      {name:'麻辣香锅',emoji:'🌶️',price:46,tastes:['香辣'],meta:['重口满足','自由搭配','分享也合适'],reason:'想吃点有冲击力的，就让麻辣香气替今天收尾。',bg:'linear-gradient(140deg,#d87855,#f3bb6e)'},
+      {name:'皮蛋瘦肉粥',emoji:'🥣',price:18,tastes:['清淡','暖胃'],meta:['温和暖胃','20元内','快速'],reason:'胃口不大时，一碗温热的粥刚刚好。',bg:'linear-gradient(140deg,#ebd6a9,#faf2d9)'}
+    ];
+    const state={budget:'不限',taste:'不限',history:[],current:null,lastView:'home'};
+    const views=[...document.querySelectorAll('.view')],nav=document.getElementById('bottomNav');
+    function show(id){views.forEach(v=>v.classList.toggle('active',v.id===id));nav.style.display=['home','history'].includes(id)?'flex':'none';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));state.lastView=id;document.querySelector('main').scrollTop=0}
+    function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),1800)}
+    function matches(f){const budget=state.budget==='不限'||(state.budget==='20元内'&&f.price<20)||(state.budget==='20–40元'&&f.price>=20&&f.price<=40)||(state.budget==='40元以上'&&f.price>40);const taste=state.taste==='不限'||f.tastes.includes(state.taste);return budget&&taste}
+    function pick(){let pool=foods.filter(matches);if(!pool.length) pool=foods;const alternatives=pool.filter(f=>f.name!==state.current?.name);return (alternatives.length?alternatives:pool)[Math.floor(Math.random()*(alternatives.length?alternatives:pool).length)]}
+    function startRecommendation(fromFilter=false){show('loading');document.getElementById('loadingTitle').textContent=fromFilter?'正在按条件挑选...':'正在替你想...';document.getElementById('loadingText').textContent=state.budget==='不限'&&state.taste==='不限'?'从今天适合的选项里挑一个':`${state.budget} · ${state.taste}`;setTimeout(()=>{state.current=pick();state.history.unshift({...state.current,time:'刚刚',condition:[state.budget,state.taste].filter(x=>x!=='不限').join(' · ')||'随机灵感'});state.history=state.history.slice(0,5);renderResult();renderHistory();show('result');toast('已自动存入“最近”')},850)}
+    function renderResult(){const f=state.current;if(!f)return;document.getElementById('foodEmoji').textContent=f.emoji;document.getElementById('heroArt').style.background=f.bg;document.getElementById('foodName').textContent=f.name;document.getElementById('foodPrice').textContent=`约 ¥${f.price}`;document.getElementById('foodReason').textContent=f.reason;document.getElementById('foodMeta').innerHTML=f.meta.map(x=>`<span class="meta-tag">${x}</span>`).join('');const cond=[state.budget,state.taste].filter(x=>x!=='不限');document.getElementById('fitBadge').textContent=cond.length?`符合 ${cond.join(' · ')}`:'今日随机灵感'}
+    function renderHistory(){const list=document.getElementById('historyList'),preview=document.getElementById('recentPreview');if(!state.history.length){list.innerHTML='<div class="empty">还没有推荐记录<br>回首页摇一下试试</div>';preview.className='empty';preview.innerHTML='第一次推荐后，会自动保存在这里';return}list.innerHTML=state.history.map((f,i)=>`<button class="history-item" data-history="${i}"><span class="food-art" style="background:${f.bg}">${f.emoji}</span><span><h3>${f.name}</h3><p>约 ¥${f.price} · ${f.condition} · ${f.time}</p></span><span class="chev">›</span></button>`).join('');preview.className='mini-list';preview.innerHTML=state.history.slice(0,3).map((f,i)=>`<button class="mini" data-history="${i}"><span class="food-art" style="background:${f.bg}">${f.emoji}</span><b>${f.name}</b><span>约 ¥${f.price}</span></button>`).join('')}
+    function openHistory(i){state.current=state.history[Number(i)];renderResult();show('result')}
+    function updateChips(){const b=document.getElementById('budgetChip'),t=document.getElementById('tasteChip');b.textContent=state.budget==='不限'?'不限价位':state.budget;t.textContent=state.taste==='不限'?'不限口味':state.taste;b.classList.toggle('on',state.budget!=='不限');t.classList.toggle('on',state.taste!=='不限')}
+    document.addEventListener('click',e=>{const navTarget=e.target.closest('[data-nav]');if(navTarget){show(navTarget.dataset.nav);return}if(e.target.closest('[data-open-filter]')){show('filter');return}const hist=e.target.closest('[data-history]');if(hist){openHistory(hist.dataset.history);return}const opt=e.target.closest('.option');if(opt){const group=opt.closest('[data-group]');group.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));opt.classList.add('selected');state[group.dataset.group]=opt.dataset.value;return}});
+    document.getElementById('shakeBtn').onclick=()=>startRecommendation(false);document.getElementById('rerollBtn').onclick=()=>startRecommendation(false);document.getElementById('applyFilter').onclick=()=>{updateChips();startRecommendation(true)};
+    document.getElementById('chooseBtn').onclick=()=>{const f=state.current;document.getElementById('chosenCard').innerHTML=`<span class="food-art" style="background:${f.bg}">${f.emoji}</span><span><b>${f.name}</b><span>约 ¥${f.price} · 已完成选择</span></span>`;show('done')};
+    renderHistory();updateChips();
+  </script>
+</body>
+</html>
